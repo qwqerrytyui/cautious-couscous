@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Синий перелив</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            
+            /* Простой переливающийся фон */
+            background: linear-gradient(45deg, #0066ff, #cccccc, #3399ff, #999999);
+            background-size: 300% 300%;
+            animation: move 8s ease infinite;
+        }
+
+        @keyframes move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .input-box {
+            text-align: center;
+        }
+
+        input {
+            width: 300px;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            text-align: center;
+            color: #333;
+            outline: none;
+            cursor: default;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        /* Подсветка при наведении */
+        .input-box:hover input {
+            border-color: #0066ff;
+            box-shadow: 0 0 30px #0066ff;
+            transform: scale(1.05);
+            background: #f0f8ff;
+        }
+
+        .info {
+            margin-top: 20px;
+            color: white;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✦ ПЛАВНЫЙ ПЕРЕЛИВ ✦</h1>
+        
+        <div class="input-box">
+            <input type="text" 
+                   value="Кликни сюда - ничего не произойдет" 
+                   onfocus="this.blur()"
+                   readonly>
+        </div>
+        
+        <div class="info">
+            наведи курсор на поле ввода
+        </div>
+    </div>
+</body>
+</html>
